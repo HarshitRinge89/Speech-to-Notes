@@ -17,6 +17,52 @@ export default function RecordUploadAudio({ onAudioReady }) {
   const [dragging, setDragging] = useState(false);
   const inputRef = useRef(null);
 
+  //record live
+  const recordRef=useRef(null);
+  const streamRef=useRef(null);
+  const chunksRef =useRef([]);
+
+  const startRecording =async()=>{
+    try{
+      const stream=
+      await navigator.mediaDevices.getUserMedia({
+        audio:true
+      });
+      streamRef.current =stream;
+      const recorder = new MediaRecorder(stream);
+      chunksRef.current=[];
+
+      recorder.ondataavailable =(event)=>{
+        if(event.data.size>0){
+          chunksRef.current.push(event.data);
+        }
+      };
+
+      recorder.onstop =()=>{
+        const audioBlob = new Blob(
+          chunksRef.current,
+          { type: recorder.mimeType }
+        );
+        const audioFile = new File([audioBlob],
+          "recording.webm",{type:recorder.mimeType}
+        );
+        onAudioReady(audioFile);
+        stream.getTracks().forEach(track => track.stop());
+        streamRef.current =null;
+      };
+      recorder.start();
+      setIsRecording(true);
+    }catch(error){
+      console.error("Recording error: ",error);
+    }
+  };
+
+  const stopRecording=()=>{
+    if(recordRef.current?.state === "recording"){
+      recordRef.current.stop();
+      setIsRecording(false);
+    }
+  };
   // simple timer for the recording view
   useEffect(() => {
     if (!isRecording) return;
@@ -94,12 +140,21 @@ export default function RecordUploadAudio({ onAudioReady }) {
           </div>
 
           <div style={styles.btnRow}>
-            <button
+          {!isRecording ?(
+            <button onClick={()=>{startRecording;setIsRecording((r)=>!r)}} styles={styles.primaryBtn}>
+              ▶ Start Recording
+            </button>
+          ):(
+            <button onClick={()=>{stopRecording;setIsRecording((r)=>!r)}} styles={styles.primaryBtn}>
+              ⏹ Stop Recording
+            </button>
+          )}
+            {/* <button
               style={styles.primaryBtn}
               onClick={() => setIsRecording((r) => !r)}
             >
               {isRecording ? " ⏹ Stop Recording" : " ▶ Start Recording"}
-            </button>
+            </button> */}
             <button style={styles.secondaryBtn} onClick={clearRecording}>
               Clear
             </button>

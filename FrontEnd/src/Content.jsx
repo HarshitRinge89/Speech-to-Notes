@@ -92,6 +92,16 @@ const interpret = async () => {
         setLoading(false);
     }
 };
+const handleRecordingComplete =async (audioFile)=>{
+  const formData=new FormData();
+  formData.append("audio",audioFile);
+  const response = await fetch("/api/transcribe",{
+    method:"POST",
+    body:formData
+  });
+  const data = await response.json();
+  setTranscript(data.transcript);
+};
 
   return (
     <main className="content" id="home">
@@ -112,7 +122,7 @@ const interpret = async () => {
 
       <div className="dashboard-grid">
         <div className="dashboard-column dashboard-column--left">
-          <RecordPanel onAudioReady={setFile}/>
+          <RecordPanel onAudioReady={()=>{setFile;handleRecordingComplete}}/>
           <section className="panel format-panel">
             <div className="panel-heading panel-heading--compact">
               <span className="panel-heading__icon">📃</span>
