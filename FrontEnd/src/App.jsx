@@ -1,19 +1,22 @@
 import './App.css';
+import Login from './pages/Login';
+import Signup from './pages/Signup';
 import Sidebar from './Sidebar';
 import Navbar from './Navbar';
 import Content from './Content';
 import './index.css';
 import { useState } from 'react';
+import { Route, Routes } from 'react-router-dom';
 
-function App() {
+function Dashboard(){
   const [isOpen,setIsOpen]=useState(false);
-  const toggleSideBar=()=>{
-    setIsOpen(prev=>!prev);
-  };
-  const closeSidebar=()=>{
-    setIsOpen(false);
-  };
-  return (
+    const toggleSideBar=()=>{
+      setIsOpen(prev=>!prev);
+    };
+    const closeSidebar=()=>{
+      setIsOpen(false);
+    };
+  return(
     <div className={`app-shell ${isOpen?'sidebar-open':''}`}>
       <Navbar toggleSideBar={toggleSideBar}/>
       {isOpen && (
@@ -31,5 +34,13 @@ function App() {
     </div>
   );
 }
-
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Dashboard/>}/>
+      <Route path="/login" element={<Login/>}/>
+      <Route path="/signup" element={<Signup/>}/>
+    </Routes>
+  );
+}
 export default App;

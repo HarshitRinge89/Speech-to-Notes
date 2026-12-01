@@ -141,11 +141,11 @@ export default function RecordUploadAudio({ onAudioReady }) {
 
           <div style={styles.btnRow}>
           {!isRecording ?(
-            <button onClick={()=>{startRecording;setIsRecording((r)=>!r)}} styles={styles.primaryBtn}>
+            <button style={styles.primaryBtn} onClick={()=>{startRecording;setIsRecording((r)=>!r)}}>
               ▶ Start Recording
             </button>
           ):(
-            <button onClick={()=>{stopRecording;setIsRecording((r)=>!r)}} styles={styles.primaryBtn}>
+            <button  style={styles.primaryBtn} onClick={()=>{stopRecording;setIsRecording((r)=>!r)}}>
               ⏹ Stop Recording
             </button>
           )}

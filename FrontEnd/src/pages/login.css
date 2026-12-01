@@ -1,0 +1,47 @@
+body{
+    background-color: var(--bg);
+}
+.auth-container{
+    background-color: var(--surface);
+    height: 85vh;
+    width: 400px;
+    justify-self: center;
+    padding:25px;
+    border-radius: 10px;
+}
+.btn{
+    background-color: var(--primary);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 5px;
+}
+
+.input-group {
+  text-align: left;
+  margin-bottom: 18px;
+
+}
+
+.input-group label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+/* Focus effect */
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #2563eb;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
