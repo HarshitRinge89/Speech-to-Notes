@@ -2,6 +2,7 @@ body{
     background-color: var(--bg);
 }
 .auth-container{
+    margin-top:10vh;
     background-color: var(--surface);
     height: 85vh;
     width: 400px;
@@ -13,15 +14,19 @@ body{
     background-color: var(--primary);
     border-radius: 8px;
     color: var(--text);
-    padding: 5px;
+    width: 100%;
+    height: 5vh;
 }
 
 .input-group {
   text-align: left;
-  margin-bottom: 18px;
-
+  margin-bottom: 50px;
 }
 
+input{
+    width:100%;
+    height: 5vh;
+}
 .input-group label {
   font-size: 14px;
   font-weight: 600;
@@ -33,7 +38,7 @@ body{
   padding: 12px;
   margin-top: 6px;
   border-radius: 8px;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--primary);
   font-size: 14px;
   transition: 0.2s;
 }
@@ -41,7 +46,7 @@ body{
 /* Focus effect */
 .input-group input:focus,
 .input-group select:focus {
-  border-color: #2563eb;
+  border-color: var(--border);
   outline: none;
   box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
 }

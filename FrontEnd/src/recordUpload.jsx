@@ -19,7 +19,6 @@ export default function RecordUploadAudio({ onAudioReady }) {
 
   //record live
   const recordRef=useRef(null);
-  const streamRef=useRef(null);
   const chunksRef =useRef([]);
 
   const startRecording =async()=>{
@@ -28,10 +27,9 @@ export default function RecordUploadAudio({ onAudioReady }) {
       await navigator.mediaDevices.getUserMedia({
         audio:true
       });
-      streamRef.current =stream;
       const recorder = new MediaRecorder(stream);
       chunksRef.current=[];
-
+      recordRef.current=recorder;
       recorder.ondataavailable =(event)=>{
         if(event.data.size>0){
           chunksRef.current.push(event.data);
@@ -39,16 +37,33 @@ export default function RecordUploadAudio({ onAudioReady }) {
       };
 
       recorder.onstop =()=>{
-        const audioBlob = new Blob(
+        const blob = new Blob(
           chunksRef.current,
           { type: recorder.mimeType }
         );
-        const audioFile = new File([audioBlob],
+        const audioFile = new File([blob],
           "recording.webm",{type:recorder.mimeType}
         );
-        onAudioReady(audioFile);
+        console.log("Audio blob:",blob);
+        console.log("Audio size:",blob.size);
+        if(blob.size==0){
+          console.error("Recording is empty!");
+          return;
+        }
+        const extension = recorder.mimeType.includes("mp4")
+        ? "mp4" : recorder.mimeType.includes("ogg")
+        ? "ogg":"webm";
+
+        const file = new File([blob],`recording.${extension}`,
+          {type:recorder.mimeType}
+        );
+        const url =URL.createObjectURL(blob);
+        setFile(url);
+        console.log("Generated:", file);
+        if(onAudioReady){
+          onAudioReady(audioFile);
+        }
         stream.getTracks().forEach(track => track.stop());
-        streamRef.current =null;
       };
       recorder.start();
       setIsRecording(true);
@@ -141,11 +156,11 @@ export default function RecordUploadAudio({ onAudioReady }) {
 
           <div style={styles.btnRow}>
           {!isRecording ?(
-            <button style={styles.primaryBtn} onClick={()=>{startRecording;setIsRecording((r)=>!r)}}>
+            <button style={styles.primaryBtn} onClick={()=>{startRecording();setIsRecording((r)=>!r)}}>
               ▶ Start Recording
             </button>
           ):(
-            <button  style={styles.primaryBtn} onClick={()=>{stopRecording;setIsRecording((r)=>!r)}}>
+            <button  style={styles.primaryBtn} onClick={()=>{stopRecording();setIsRecording((r)=>!r)}}>
               ⏹ Stop Recording
             </button>
           )}

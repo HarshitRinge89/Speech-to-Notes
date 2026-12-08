@@ -1,7 +1,6 @@
 import os
 import base64
-from flask import Flask, jsonify, request,send_from_directory,send_file
-from werkzeug.utils import secure_filename,safe_join
+from flask import Flask, jsonify, request,send_from_directory
 import whisper
 from docx import Document
 import whisper
@@ -34,7 +33,7 @@ def transcribe():
         return jsonify({"error": "No audio file received"}), 400
 
     audio = request.files["audio"]
-
+    print("python audio recieved")
     if audio.filename == "":
         return jsonify({"error": "No file selected"}), 400
 

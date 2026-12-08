@@ -31,10 +31,8 @@ const interpret = async () => {
         setError("Please upload an audio file first.");
         return;
     }
-
     const formData = new FormData();
     formData.append("audio", file);
-
     try {
         setLoading(true);
         setError("");
@@ -49,42 +47,9 @@ const interpret = async () => {
         if (!response.ok) {
             throw new Error(data.error || "Transcription failed");
         }
-
-        // 1. Update React state
         setTranscript(data.transcription);
-
-        // 2. Display transcription in Transcript component
         transcriptRef.current?.clear();
         transcriptRef.current?.appendText(data.transcription);
-
-        // 3. Decode Base64 DOCX
-        // const binaryString = window.atob(data.document);
-        // const bytes = new Uint8Array(binaryString.length);
-
-        // for (let i = 0; i < binaryString.length; i++) {
-        //     bytes[i] = binaryString.charCodeAt(i);
-        // }
-
-        // 4. Create Word document Blob
-        // const blob = new Blob([bytes], {
-        //     type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-        // });
-
-        // 5. Download Word document
-        // const url = window.URL.createObjectURL(blob);
-
-        // const link = document.createElement("a");
-        // link.href = url;
-        // link.download = data.filename || "transcription.docx";
-
-        // document.body.appendChild(link);
-        // link.click();
-        // link.remove();
-
-        // setTimeout(() => {
-        //     window.URL.revokeObjectURL(url);
-        // }, 1000);
-
     } catch (error) {
         setError(error.message);
         console.error("Transcription error:", error);
@@ -92,17 +57,6 @@ const interpret = async () => {
         setLoading(false);
     }
 };
-const handleRecordingComplete =async (audioFile)=>{
-  const formData=new FormData();
-  formData.append("audio",audioFile);
-  const response = await fetch("/api/transcribe",{
-    method:"POST",
-    body:formData
-  });
-  const data = await response.json();
-  setTranscript(data.transcript);
-};
-
   return (
     <main className="content" id="home">
       <section className="welcome-banner">
@@ -122,7 +76,7 @@ const handleRecordingComplete =async (audioFile)=>{
 
       <div className="dashboard-grid">
         <div className="dashboard-column dashboard-column--left">
-          <RecordPanel onAudioReady={()=>{setFile;handleRecordingComplete}}/>
+          <RecordPanel onAudioReady={(audioFile)=>{setFile(audioFile);}}/>
           <section className="panel format-panel">
             <div className="panel-heading panel-heading--compact">
               <span className="panel-heading__icon">📃</span>
