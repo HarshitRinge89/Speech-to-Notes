@@ -1,4 +1,3 @@
-
 import React, {
   forwardRef,
   useCallback,
@@ -26,13 +25,13 @@ const countWords = (text) => {
   return t ? t.split(/\s+/).length : 0;
 };
 
-const Transcript = forwardRef(function Transcript({ onChange, onExport }, ref) {
+const Transcript = forwardRef(function Transcript({ onChange, onExport,fileName ="Transcript",extension="txt" }, ref) {
 
   const editorRef = useRef(null);
   const [wordCount, setWordCount] = useState(0);
   const [isEmpty, setIsEmpty] = useState(true);
   const [active, setActive] = useState({});
-  const [autoFormat, setAutoFormat] = useState(true);
+  // const [autoFormat, setAutoFormat] = useState(true);
 
   const sync = useCallback(() => {
     const el = editorRef.current;
@@ -113,14 +112,23 @@ const Transcript = forwardRef(function Transcript({ onChange, onExport }, ref) {
     if (!el || !el.innerText.trim()) return;
     const text=el.innerText;
 
-    const blob = new Blob([text], { type: "text/plain" });
+    if(onExport){
+      onExport({
+        text,fileName,extension
+      });
+      return;
+    }
+    const mimeTypes={
+      txt:"text/plain",
+      docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      pdf:"application/pdf"
+    };
+    const blob = new Blob([text], { type: mimeTypes[extension] });
     const url = URL.createObjectURL(blob);
-
     const link = document.createElement("a");
     link.href = url;
-    link.download = "transcript.txt";
+    link.download = `${fileName}.${extension}`;
     link.click();
-
     URL.revokeObjectURL(url);
   };
 

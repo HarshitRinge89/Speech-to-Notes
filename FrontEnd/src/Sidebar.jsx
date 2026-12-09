@@ -1,7 +1,7 @@
 /* Presentational component only: add route state and the mobile toggle behavior yourself. */
 const mainLinks = [
   { icon: <svg className="icons" xmlns="http://www.w3.org/2000/svg"viewBox="0 0 640 640"><path d="M341.8 72.6C329.5 61.2 310.5 61.2 298.3 72.6L74.3 280.6C64.7 289.6 61.5 303.5 66.3 315.7C71.1 327.9 82.8 336 96 336L112 336L112 512C112 547.3 140.7 576 176 576L464 576C499.3 576 528 547.3 528 512L528 336L544 336C557.2 336 569 327.9 573.8 315.7C578.6 303.5 575.4 289.5 565.8 280.6L341.8 72.6zM304 384L336 384C362.5 384 384 405.5 384 432L384 528L256 528L256 432C256 405.5 277.5 384 304 384z"/></svg>, label: "Home", active: true },
-  { icon: <svg className="icons" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M160 544C124.7 544 96 515.3 96 480L96 160C96 124.7 124.7 96 160 96L480 96C515.3 96 544 124.7 544 160L544 373.5C544 390.5 537.3 406.8 525.3 418.8L418.7 525.3C406.7 537.3 390.4 544 373.4 544L160 544zM485.5 368L392 368C378.7 368 368 378.7 368 392L368 485.5L485.5 368z"/></svg>, label: "My Notes" },
+  // { icon: <svg className="icons" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M160 544C124.7 544 96 515.3 96 480L96 160C96 124.7 124.7 96 160 96L480 96C515.3 96 544 124.7 544 160L544 373.5C544 390.5 537.3 406.8 525.3 418.8L418.7 525.3C406.7 537.3 390.4 544 373.4 544L160 544zM485.5 368L392 368C378.7 368 368 378.7 368 392L368 485.5L485.5 368z"/></svg>, label: "My Notes" },
 ];
 
 const quickActions = [
@@ -31,7 +31,7 @@ export default function Sidebar({closeSidebar}) {
 
       <div className="sidebar__divider" />
 
-      <div>
+      {/* <div>
         <p className="sidebar__section-label">Quick actions</p>
         <nav className="sidebar__nav" aria-label="Quick actions">
           {quickActions.map((item) => (
@@ -41,7 +41,7 @@ export default function Sidebar({closeSidebar}) {
             </button>
           ))}
         </nav>
-      </div>
+      </div> */}
 
       <div className="sidebar__bottom">
         <div className="sidebar__promo">

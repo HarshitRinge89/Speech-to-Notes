@@ -3,7 +3,6 @@ import base64
 from flask import Flask, jsonify, request,send_from_directory
 import whisper
 from docx import Document
-import whisper
 import tempfile
 from flask_cors import CORS
 from io import BytesIO
@@ -33,12 +32,22 @@ def transcribe():
         return jsonify({"error": "No audio file received"}), 400
 
     audio = request.files["audio"]
-    print("python audio recieved")
+    
     if audio.filename == "":
         return jsonify({"error": "No file selected"}), 400
-
+    
     temp_path = None
 
+    fileName=request.form.get("filename","Transcript")
+    extension=request.form.get("extension","txt").lower()
+
+    allowed_extensions=["txt","docx","pdf"]
+
+    if extension not in allowed_extensions:
+        return jsonify({"error": "Unsupported file format"}),400
+
+    if not fileName:
+        fileName="Transcript"
     try:
         suffix = os.path.splitext(audio.filename)[1]
 
@@ -52,26 +61,50 @@ def transcribe():
         result = model.transcribe(temp_path)
         transcription = result["text"]
 
-        # Generate Word document
-        document = Document()
-        document.add_heading("Speech to Notes", 0)
-        document.add_paragraph(transcription)
-
         output = BytesIO()
-        document.save(output)
-        output.seek(0)
 
-        # Convert DOCX into Base64
-        docx_base64 = base64.b64encode(
+        if extension =="txt":
+            output.write(transcription.encode("utf-8"))
+
+        elif extension=="docx":
+            document =Document()
+            document.add_heading("Speech to Notes",0)
+            document.add_paragraph(transcription)
+            document.save(output)
+
+        elif extension == "pdf":
+            from reportlab.platypus import(SimpleDocTemplate,Paragraph,Spacer)
+            from reportlab.lib.styles import getSampleStyleSheet
+            from reportlab.lib.units import inch
+
+            pdf= SimpleDocTemplate(
+                output,rightMargin=inch,leftMargin=inch
+            )
+            styles=getSampleStyleSheet()
+
+            story = [
+                Paragraph("Speech to Notes",styles["Title"]),
+                Spacer(1,20),Paragraph(
+                    transcription.replace("&","&amp;")
+                    .replace("<","&lt;")
+                    .replace(">", "&gt;")
+                    .replace("\n","<br/>"),
+                    styles["Normal"]
+                )
+            ]
+            pdf.build(story)
+        
+        output.seek(0)
+        document_base64 =base64.b64encode(
             output.getvalue()
         ).decode("utf-8")
-
         print("Audio transcription completed successfully!")
 
         return jsonify({
             "transcription": transcription,
-            "document": docx_base64,
-            "filename": "transcription.docx"
+            "document": document_base64,
+            "fileName": fileName,
+            "extension":extension
         })
 
     except Exception as e:
